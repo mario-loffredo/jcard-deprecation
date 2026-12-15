@@ -31,12 +31,6 @@
    'http://bib.ietf.org/public/rfc/bibxml/reference.RFC.9536.xml'>
   <!ENTITY RFC9537 PUBLIC ''
    'http://bib.ietf.org/public/rfc/bibxml/reference.RFC.9537.xml'>
-  <!ENTITY RFC9553 PUBLIC ''
-    'http://bib.ietf.org/public/rfc/bibxml/reference.RFC.9553.xml'>
-  <!ENTITY RFC9555 PUBLIC ''
-    'http://bib.ietf.org/public/rfc/bibxml/reference.RFC.9555.xml'>
-  <!ENTITY RFC9982 PUBLIC ''
-    'http://bib.ietf.org/public/rfc/bibxml/reference.RFC.9982.xml'>
   <!ENTITY RFC10050 PUBLIC ''
     'http://bib.ietf.org/public/rfc/bibxml/reference.RFC.10050.xml'>
   <!ENTITY I-D.ietf-opsawg-rfc5706bis PUBLIC ''
@@ -45,8 +39,10 @@
     'https://bib.ietf.org/public/rfc/bibxml3/reference.I-D.ietf-regext-rdap-versioning.xml'>
   <!ENTITY I-D.ietf-regext-rdap-x-media-type PUBLIC ''
     'https://bib.ietf.org/public/rfc/bibxml3/reference.I-D.ietf-regext-rdap-x-media-type.xml'>
-  <!ENTITY I-D.loffredo-calext-jscontact-eai PUBLIC ''
-          'https://bib.ietf.org/public/rfc/bibxml3/reference.I-D.loffredo-calext-jscontact-eai.xml'>
+  <!ENTITY I-D.ietf-calext-rfc9555bis PUBLIC ''
+    'https://bib.ietf.org/public/rfc/bibxml3/reference.I-D.ietf-calext-rfc9555bis.xml'>
+  <!ENTITY I-D.ietf-calext-jscontact3 PUBLIC ''
+          'https://bib.ietf.org/public/rfc/bibxml3/reference.I-D.ietf-calext-jscontact3.xml'>
         ]>
 <?xml-stylesheet type="text/xsl" href="rfc2629.xslt"?>
 
@@ -109,7 +105,7 @@
   <middle>
     <section title="Introduction">
       <t>This document specifies an extension to the Registration Data Access Protocol (RDAP)
-      that allows RDAP servers to use JSContact <xref target="RFC9553"/>
+      that allows RDAP servers to use JSContact 3.0 <xref target="I-D.ietf-calext-jscontact3"/>
       to represent the contact information associated with entities in RDAP responses, instead
       of jCard <xref target="RFC7095"/>.  It also describes the process by which an RDAP server
       can transition from jCard to JSContact.  RDAP query and response extensions are defined to
@@ -124,7 +120,7 @@
         unintuitive, complicated to implement for both clients and servers, and incompatible
         with best practices for RESTful APIs.</t>
 
-        <t>JSContact <xref target="RFC9553"/> provides a simpler and more
+        <t>JSContact <xref target="I-D.ietf-calext-jscontact3"/> provides a simpler and more
         efficient representation for contact information with regard to time and effort saved in processing it.  In addition, similarly to jCard, it provides a means to
         represent internationalized and unstructured contact information.  Support for internationalized contact information has been
         recognized as necessary to facilitate the future internationalisation of registration
@@ -165,7 +161,7 @@
         <t>prefers maps rather than arrays to implement collections.</t>
       </list></t>
 
-      <t><xref target="RFC9555"/> provides guidance on the conversion of jCard into JSContact, and vice versa.  <xref target="jcard-jscontact-mapping"/> shows JSContact counterparts for the most commonly used jCard properties in an RDAP response.</t>
+      <t><xref target="I-D.ietf-calext-rfc9555bis"/> provides guidance on the conversion of jCard into JSContact, and vice versa.  <xref target="jcard-jscontact-mapping"/> shows JSContact counterparts for the most commonly used jCard properties in an RDAP response.</t>
 
     </section>
 
@@ -206,7 +202,7 @@
 
     <t>Since JSContact is a generalized representation of contact data, many of its capabilities are not optimized for use in RDAP responses. This document defines a usage profile for JSContact that simplifies the implementation for both clients and servers.  The JSContact profile for RDAP is compliant with the rules described in <xref target="RFC10050"/>.  The profile properties are formally listed in <xref target="jscontact-profile-properties"/>.  The information required to register the profile is described in <xref target="jscontact-profile-registry"/>.</t>
 
-    <t>All types mentioned in this section refer to the JSContact specification <xref target="RFC9553"/> (e.g., Card is the JSContact Card type), as updated by <xref target="RFC9982"/> and <xref target="I-D.loffredo-calext-jscontact-eai"/>.</t>
+    <t>All types mentioned in this section refer to the JSContact specification <xref target="I-D.ietf-calext-jscontact3"/> (e.g., Card is the JSContact Card type).</t>
 
       <section anchor="extension-identifier" title="Extension Identifier">
 
@@ -226,7 +222,7 @@
       </section>
 
       <section anchor="jscontact-version" title="Version">
-        <t>The Card &quot;version&quot; member MUST have the value &quot;3.0&quot;, as defined in <xref target="I-D.loffredo-calext-jscontact-eai"/>.</t>
+        <t>The Card &quot;version&quot; member MUST have the value &quot;3.0&quot;, as defined in <xref target="I-D.ietf-calext-jscontact3"/>.</t>
         <t>The information required to register the Card &quot;version&quot; member value in the &quot;RDAP JSON Values&quot; registry <xref target="RFC9083"/> is provided in <xref target="rdap-json-values-registry"/>.</t>
       </section>
       <section anchor="jscontact-kind" title="Kind">
@@ -248,7 +244,7 @@
       </section>
       <section anchor="jscontact-emails" title="Emails">
         <t>Other than the optional &quot;@type&quot; member, the EmailAddress type <bcp14>MUST</bcp14> include only the &quot;address&quot; member.</t>
-        <t>The &quot;address&quot; member <bcp14>MUST</bcp14> conform to the syntax defined in <xref target="I-D.loffredo-calext-jscontact-eai"/>.  Internationalized email
+        <t>The &quot;address&quot; member <bcp14>MUST</bcp14> be a valid Mailbox as defined in <xref target="I-D.ietf-calext-jscontact3" section="2.3.1" sectionFormat="of" format="default"/>.  Internationalized email
           addresses <bcp14>MAY</bcp14> occur both in the Card "emails" map and in localized versions of that map within &quot;localizations&quot;.</t>
         <t>An internationalized email address is not required to have an ASCII counterpart.</t>
       </section>
@@ -261,7 +257,7 @@
         <t>The Link type <bcp14>MUST</bcp14> include the &quot;uri&quot; member and <bcp14>MAY</bcp14> include the &quot;kind&quot; member.  If present, the &quot;kind&quot; member value <bcp14>MUST</bcp14> be &quot;contact&quot;.</t>
       </section>
       <section anchor="map-keys" title="Map Keys">
-        <t>Since most of the JSContact collections are represented as maps, map keys must be defined.  A JSContact map key <bcp14>MUST</bcp14> comply with the definition of the Id type (see <xref target="RFC9553" section="1.4.1" sectionFormat="of" format="default"/>).  To aid interoperability, RDAP providers <bcp14>MUST</bcp14> use the following keys related to string values and labels defined in <xref target="RFC5733"/>:
+        <t>Since most of the JSContact collections are represented as maps, map keys must be defined.  A JSContact map key <bcp14>MUST</bcp14> comply with the definition of the Id type (see <xref target="I-D.ietf-calext-jscontact3" section="1.4.1" sectionFormat="of" format="default"/>).  To aid interoperability, RDAP providers <bcp14>MUST</bcp14> use the following keys related to string values and labels defined in <xref target="RFC5733"/>:
           <list style="symbols">
             <t>&quot;org&quot; in the &quot;organizations&quot; map when there is a single &lt;contact:org&gt; element;<vspace blankLines='1'/></t>
             <t>&quot;addr&quot; in the &quot;addresses&quot; map when there is a single &lt;contact:addr&gt; element;<vspace blankLines='1'/></t>
@@ -284,7 +280,7 @@
         <t>The keys <bcp14>SHOULD</bcp14> remain stable until the associated contact information is changed.  Gaps in the numbering <bcp14>MAY</bcp14> occur when an associated map entry is removed, including as a result of redaction.</t>
       </section>
       <section anchor="localizations" title="Localizations">
-      <t>If present, the localized versions of name, organization, postal address and email <bcp14>MUST</bcp14> be added to the &quot;localizations&quot; map.  With reference to the definition of localization in <xref target="RFC9553"/>, an RDAP response with JSContact content <bcp14>MUST</bcp14> expand all localizations (i.e., a nested PatchObject key like &quot;{key1}/{key2}/.../{keyN}&quot; is not allowed).</t>
+      <t>If present, the localized versions of name, organization, postal address and email <bcp14>MUST</bcp14> be added to the &quot;localizations&quot; map.  With reference to the definition of localization in <xref target="I-D.ietf-calext-jscontact3" section="2.7.1" sectionFormat="of" format="default"/>, an RDAP response with JSContact content <bcp14>MUST</bcp14> expand all localizations (i.e., a nested PatchObject key like &quot;{key1}/{key2}/.../{keyN}&quot; is not allowed).</t>
       <t>The following is an elided example of an RDAP entity lookup response including a Card that includes localized versions for name, organization, postal address and email.  The Card includes an ASCII email address and a Ukrainian localization containing non-ASCII
         characters in both the local-part and the domain.</t>
       <t>Both email addresses in this example are assumed to have been supplied as contact addresses for the entity.  The localized
@@ -842,7 +838,8 @@
        <t>Registry operator: Any<vspace blankLines='1' /></t>
        <t>Published specification: This document.<vspace blankLines='1' /></t>
        <t>Contact: IETF &lt;iesg@ietf.org&gt;<vspace blankLines='1' /></t>
-       <t>Intended usage: This extension identifier is used as a prefix for the &quot;jscontact_card&quot; member returned in the JSON response <xref target="RFC9553"/>.</t>
+       <t>Intended usage: This extension identifier is used as a prefix for the &quot;jscontact_card&quot; member defined in this document.  The member
+         value is a JSContact Card object as defined in <xref target="I-D.ietf-calext-jscontact3"/>.</t>
      </list></t>
 
       <t><list style="none">
@@ -879,7 +876,7 @@
         <list style="hanging">
           <t hangText="Value:">3.0</t>
           <t hangText="Type:">JSContact version value</t>
-          <t hangText="Description:">The JSContact version defined in <xref target="I-D.loffredo-calext-jscontact-eai"/> to use in implementing this specification.</t>
+          <t hangText="Description:">The JSContact version defined in <xref target="I-D.ietf-calext-jscontact3"/> to use in implementing this specification.</t>
           <t hangText="Registrant Name:">IETF</t>
           <t hangText="Registrant Contact Information:">iesg@ietf.org</t>
           <t hangText="Reference:">This document</t>
@@ -951,8 +948,8 @@
           <t hangText="Related Resource Type:">entity</t>
           <t hangText="Property:">fn</t>
           <t hangText="Property Path:">$.entities[*].jscontact_card.name.full</t>
-          <t hangText="Registrant Name:">IETF</t>
-          <t hangText="Registrant Contact Information:">iesg@ietf.org</t>
+          <t hangText="Registrant:">IETF</t>
+          <t hangText="Contact Information:">iesg@ietf.org</t>
           <t hangText="Reference:">This document</t>
         </list>
         <list style="hanging">
@@ -960,26 +957,26 @@
           <t hangText="Related Resource Type:">entity</t>
           <t hangText="Property:">fn</t>
           <t hangText="Property Path:">$.entities[*].jscontact_card.localizations.*.name.full</t>
-          <t hangText="Registrant Name:">IETF</t>
-          <t hangText="Registrant Contact Information:">iesg@ietf.org</t>
+          <t hangText="Registrant:">IETF</t>
+          <t hangText="Contact Information:">iesg@ietf.org</t>
           <t hangText="Reference:">This document</t>
         </list>
         <list style="hanging">
-          <t hangText="Searchable Resource Type:">domains, nameservers, entities</t>
+          <t hangText="Searchable Resource Type:">domains, nameservers, entities, ips, autnums</t>
           <t hangText="Related Resource Type:">entity</t>
           <t hangText="Property:">email</t>
           <t hangText="Property Path:">$.entities[*].jscontact_card.emails.*.address</t>
-          <t hangText="Registrant Name:">IETF</t>
-          <t hangText="Registrant Contact Information:">iesg@ietf.org</t>
+          <t hangText="Registrant:">IETF</t>
+          <t hangText="Contact Information:">iesg@ietf.org</t>
           <t hangText="Reference:">This document</t>
         </list>
         <list style="hanging">
-          <t hangText="Searchable Resource Type:">domains, nameservers, entities</t>
+          <t hangText="Searchable Resource Type:">domains, nameservers, entities, ips, autnums</t>
           <t hangText="Related Resource Type:">entity</t>
           <t hangText="Property:">email</t>
           <t hangText="Property Path:">$.entities[*].jscontact_card.localizations.*.emails.*.address</t>
-          <t hangText="Registrant Name:">IETF</t>
-          <t hangText="Registrant Contact Information:">iesg@ietf.org</t>
+          <t hangText="Registrant:">IETF</t>
+          <t hangText="Contact Information:">iesg@ietf.org</t>
           <t hangText="Reference:">This document</t>
         </list>
       </t>
@@ -1058,13 +1055,12 @@
 
     <section anchor="privacy-considerations" title="Privacy Considerations">
       <t>In vCard, and consequently in jCard, the FN property is mandatory.  In contrast, JSContact does not require a Card to contain the &quot;name&quot;
-        property or other properties containing personally identifiable information.  In addition, the &quot;uid&quot; property became optional in JSContact version 2.0 <xref target="RFC9982"/>
-        and remains optional in version 3.0 <xref target="I-D.loffredo-calext-jscontact-eai"/>.  Consequently, the Removal Method defined in <xref target="RFC9537"/>
+        property or other properties containing personally identifiable information.  In addition, the &quot;uid&quot; property is optional in JSContact version 3.0 <xref target="I-D.ietf-calext-jscontact3"/>.  Consequently, the Removal Method defined in <xref target="RFC9537"/>
         can be used to redact such properties from an RDAP JSContact Card.</t>
     </section>
 
     <section anchor="security-considerations" title="Security Considerations">
-      <t>The security considerations of <xref target="RFC9083"/>, <xref target="RFC9553"/>, <xref target="RFC9982"/>, <xref target="I-D.loffredo-calext-jscontact-eai"/>, and the extension negotiation mechanisms referenced in <xref target="contact-representation-selection"/> apply.</t>
+      <t>The security considerations of <xref target="RFC9083"/>, <xref target="I-D.ietf-calext-jscontact3"/>, and the extension negotiation mechanisms referenced in <xref target="contact-representation-selection"/> apply.</t>
 
       <t>During Stage 2, servers can produce different representations of the same contact information.  Servers <bcp14>MUST</bcp14> apply equivalent access
       control, redaction, and data-release policies to the jCard and JSContact representations.  Failure to do so could disclose information that is protected in the other representation.</t>
@@ -1094,13 +1090,11 @@
       &RFC9110;
       &RFC9535;
       &RFC9536;
-      &RFC9553;
-      &RFC9555;
-      &RFC9982;
       &RFC10050;
+      &I-D.ietf-calext-rfc9555bis;
       &I-D.ietf-regext-rdap-versioning;
       &I-D.ietf-regext-rdap-x-media-type;
-      &I-D.loffredo-calext-jscontact-eai;
+      &I-D.ietf-calext-jscontact3;
       <reference anchor="IANA.rdap-extensions" target="https://www.iana.org/assignments/rdap-extensions" quoteTitle="true" derivedAnchor="IANA.rdap-extensions">
         <front>
           <title>IANA RDAP Extensions Registry</title>
@@ -1160,7 +1154,7 @@
         <t hangText="Reference:"><xref target="RFC6350" section="6.2.1" sectionFormat="of" format="default"/></t>
         <t hangText="Path:">$..vcardArray[1][?(@[0]=='fn')][3]</t>
         <t hangText="JSContact property:">Name.full</t>
-        <t hangText="Reference:"><xref target="RFC9553" section="2.2.1" sectionFormat="of" format="default"/></t>
+        <t hangText="Reference:"><xref target="I-D.ietf-calext-jscontact3" section="2.2.1.1" sectionFormat="of" format="default"/></t>
         <t hangText="Path:">$..jscontact_card.name.full</t>
         <t hangText="Path:">$..jscontact_card.localizations.*.name.full</t>
       </list>
@@ -1171,7 +1165,7 @@
           <t hangText="Reference:"><xref target="RFC6350" section="6.2.2" sectionFormat="of" format="default"/></t>
           <t hangText="Path:">$..vcardArray[1][?(@[0]=='n')][3][0]</t>
           <t hangText="JSContact property:">&quot;surname&quot; NameComponent of Name.components</t>
-          <t hangText="Reference:"><xref target="RFC9553" section="2.2.1.2" sectionFormat="of" format="default"/></t>
+          <t hangText="Reference:"><xref target="I-D.ietf-calext-jscontact3" section="2.2.1.2" sectionFormat="of" format="default"/></t>
           <t hangText="Path:">$..jscontact_card.name.components[?(@.kind=='surname')]\<vspace blankLines="0"/>
             .value</t>
           <t hangText="Path:">$..jscontact_card.localizations.*.name.components\<vspace blankLines="0"/>
@@ -1184,7 +1178,7 @@
           <t hangText="Reference:"><xref target="RFC6350" section="6.2.2" sectionFormat="of" format="default"/></t>
           <t hangText="Path:">$..vcardArray[1][?(@[0]=='n')][3][1]</t>
           <t hangText="JSContact property:">&quot;given&quot; NameComponent of Name.components</t>
-          <t hangText="Reference:"><xref target="RFC9553" section="2.2.1.2" sectionFormat="of" format="default"/></t>
+          <t hangText="Reference:"><xref target="I-D.ietf-calext-jscontact3" section="2.2.1.2" sectionFormat="of" format="default"/></t>
           <t hangText="Path:">$..jscontact_card.name.components[?(@.kind=='given')]\<vspace blankLines="0"/>
             .value</t>
           <t hangText="Path:">$..jscontact_card.localizations.*.name.components\<vspace blankLines="0"/>
@@ -1197,7 +1191,7 @@
           <t hangText="Reference:"><xref target="RFC6350" section="6.2.2" sectionFormat="of" format="default"/></t>
           <t hangText="Path:">$..vcardArray[1][?(@[0]=='n')]</t>
           <t hangText="JSContact property:">Name</t>
-          <t hangText="Reference:"><xref target="RFC9553" section="2.2.1" sectionFormat="of" format="default"/></t>
+          <t hangText="Reference:"><xref target="I-D.ietf-calext-jscontact3" section="2.2.1" sectionFormat="of" format="default"/></t>
           <t hangText="Path:">$..jscontact_card.name</t>
           <t hangText="Path:">$..jscontact_card.localizations.*.name</t>
         </list>
@@ -1209,7 +1203,7 @@
         <t hangText="Path for a string value:">$..vcardArray[1][?(@[0]=='org')][3]</t>
         <t hangText="Path for an array value:">$..vcardArray[1][?(@[0]=='org')][3][0]</t>
         <t hangText="JSContact property:">Organization.name</t>
-        <t hangText="Reference:"><xref target="RFC9553" section="2.2.3" sectionFormat="of" format="default"/></t>
+        <t hangText="Reference:"><xref target="I-D.ietf-calext-jscontact3" section="2.2.3" sectionFormat="of" format="default"/></t>
         <t hangText="Path:">$..jscontact_card.organizations.org.name</t>
         <t hangText="Path:">$..jscontact_card.localizations.*.organizations\<vspace blankLines="0"/>
           .org.name</t>
@@ -1221,7 +1215,7 @@
         <t hangText="Reference:"><xref target="RFC6350" section="6.4.1" sectionFormat="of" format="default"/></t>
         <t hangText="Path:">$..vcardArray[1][?(@[0]=='tel' &amp;&amp; @[1].type=='voice')][3]</t>
         <t hangText="JSContact property:">Phone.number</t>
-        <t hangText="Reference:"><xref target="RFC9553" section="2.3.3" sectionFormat="of" format="default"/></t>
+        <t hangText="Reference:"><xref target="I-D.ietf-calext-jscontact3" section="2.3.3" sectionFormat="of" format="default"/></t>
         <t hangText="Path:">$..jscontact_card.phones.voice.number</t>
       </list>
       </t>
@@ -1231,7 +1225,7 @@
         <t hangText="Reference:"><xref target="RFC6350" section="6.4.1" sectionFormat="of" format="default"/></t>
         <t hangText="Path:">$..vcardArray[1][?(@[0]=='tel' &amp;&amp; @[1].type=='fax')][3]</t>
         <t hangText="JSContact property:">Phone.number</t>
-        <t hangText="Reference:"><xref target="RFC9553" section="2.3.3" sectionFormat="of" format="default"/></t>
+        <t hangText="Reference:"><xref target="I-D.ietf-calext-jscontact3" section="2.3.3" sectionFormat="of" format="default"/></t>
         <t hangText="Path:">$..jscontact_card.phones.fax.number</t>
       </list>
       </t>
@@ -1241,7 +1235,7 @@
         <t hangText="Reference:"><xref target="RFC6350" section="6.4.2" sectionFormat="of" format="default"/></t>
         <t hangText="Path:">$..vcardArray[1][?(@[0]=='email')][3]</t>
         <t hangText="JSContact property:">EmailAddress.address</t>
-        <t hangText="Reference:"><xref target="RFC9553" section="2.3.1" sectionFormat="of" format="default"/>, as updated by <xref target="I-D.loffredo-calext-jscontact-eai"/>.</t>
+        <t hangText="Reference:"><xref target="I-D.ietf-calext-jscontact3" section="2.3.1" sectionFormat="of" format="default"/>.</t>
         <t hangText="Path:">$..jscontact_card.emails.email.address</t>
         <t hangText="Path:">$..jscontact_card.localizations.*.emails.email\<vspace blankLines="0"/>
           .address</t>
@@ -1253,7 +1247,7 @@
           <t hangText="Reference:"><xref target="RFC6350" section="6.3.1" sectionFormat="of" format="default"/></t>
           <t hangText="Path:">$..vcardArray[1][?(@[0]=='adr')][1].label</t>
           <t hangText="JSContact property:">Address.full</t>
-          <t hangText="Reference:"><xref target="RFC9553" section="2.5.1" sectionFormat="of" format="default"/></t>
+          <t hangText="Reference:"><xref target="I-D.ietf-calext-jscontact3" section="2.5.1.1" sectionFormat="of" format="default"/></t>
           <t hangText="Path:">$..jscontact_card.addresses.addr.full</t>
           <t hangText="Path:">$..jscontact_card.localizations.*.addresses.addr\<vspace blankLines="0"/>
             .full</t>
@@ -1265,7 +1259,7 @@
         <t hangText="Reference:"><xref target="RFC6350" section="6.3.1" sectionFormat="of" format="default"/></t>
         <t hangText="Path:">$..vcardArray[1][?(@[0]=='adr')][3][2]</t>
         <t hangText="JSContact property:">&quot;name&quot; AddressComponent of Address.components</t>
-        <t hangText="Reference:"><xref target="RFC9553" section="2.5.1" sectionFormat="of" format="default"/></t>
+        <t hangText="Reference:"><xref target="I-D.ietf-calext-jscontact3" section="2.5.1.2" sectionFormat="of" format="default"/></t>
         <t hangText="Path:">$..jscontact_card.addresses.addr.components\<vspace blankLines="0"/>
           [?(@.kind=='name')].value</t>
         <t hangText="Path:">$..jscontact_card.localizations.*.addresses.addr\<vspace blankLines="0"/>
@@ -1278,7 +1272,7 @@
         <t hangText="Reference:"><xref target="RFC6350" section="6.3.1" sectionFormat="of" format="default"/></t>
         <t hangText="Path:">$..vcardArray[1][?(@[0]=='adr')][3][3]</t>
         <t hangText="JSContact property:">&quot;locality&quot; AddressComponent of Address.components</t>
-        <t hangText="Reference:"><xref target="RFC9553" section="2.5.1" sectionFormat="of" format="default"/></t>
+        <t hangText="Reference:"><xref target="I-D.ietf-calext-jscontact3" section="2.5.1.2" sectionFormat="of" format="default"/></t>
         <t hangText="Path:">$..jscontact_card.addresses.addr.components\<vspace blankLines="0"/>
           [?(@.kind=='locality')].value</t>
         <t hangText="Path:">$..jscontact_card.localizations.*.addresses.addr\<vspace blankLines="0"/>
@@ -1291,7 +1285,7 @@
         <t hangText="Reference:"><xref target="RFC6350" section="6.3.1" sectionFormat="of" format="default"/></t>
         <t hangText="Path:">$..vcardArray[1][?(@[0]=='adr')][3][4]</t>
         <t hangText="JSContact property:">&quot;region&quot; AddressComponent of Address.components</t>
-        <t hangText="Reference:"><xref target="RFC9553" section="2.5.1" sectionFormat="of" format="default"/></t>
+        <t hangText="Reference:"><xref target="I-D.ietf-calext-jscontact3" section="2.5.1.2" sectionFormat="of" format="default"/></t>
         <t hangText="Path:">$..jscontact_card.addresses.addr.components\<vspace blankLines="0"/>
           [?(@.kind=='region')].value</t>
         <t hangText="Path:">$..jscontact_card.localizations.*.addresses.addr\<vspace blankLines="0"/>
@@ -1304,7 +1298,7 @@
         <t hangText="Reference:"><xref target="RFC6350" section="6.3.1" sectionFormat="of" format="default"/></t>
         <t hangText="Path:">$..vcardArray[1][?(@[0]=='adr')][3][5]</t>
         <t hangText="JSContact property:">&quot;postcode&quot; AddressComponent of Address.components</t>
-        <t hangText="Reference:"><xref target="RFC9553" section="2.5.1" sectionFormat="of" format="default"/></t>
+        <t hangText="Reference:"><xref target="I-D.ietf-calext-jscontact3" section="2.5.1.2" sectionFormat="of" format="default"/></t>
         <t hangText="Path:">$..jscontact_card.addresses.addr.components\<vspace blankLines="0"/>
           [?(@.kind=='postcode')].value</t>
         <t hangText="Path:">$..jscontact_card.localizations.*.addresses.addr\<vspace blankLines="0"/>
@@ -1317,7 +1311,7 @@
         <t hangText="Reference:"><xref target="RFC6350" section="6.3.1" sectionFormat="of" format="default"/></t>
         <t hangText="Path:">$..vcardArray[1][?(@[0]=='adr')][3][6]</t>
         <t hangText="JSContact property:">&quot;country&quot; AddressComponent of Address.components</t>
-        <t hangText="Reference:"><xref target="RFC9553" section="2.5.1" sectionFormat="of" format="default"/></t>
+        <t hangText="Reference:"><xref target="I-D.ietf-calext-jscontact3" section="2.5.1.2" sectionFormat="of" format="default"/></t>
         <t hangText="Path:">$..jscontact_card.addresses.addr.components\<vspace blankLines="0"/>
           [?(@.kind=='country')].value</t>
         <t hangText="Path:">$..jscontact_card.localizations.*.addresses.addr\<vspace blankLines="0"/>
@@ -1327,10 +1321,10 @@
       <t>
       <list style="hanging">
         <t hangText="jCard property:">&quot;cc&quot; parameter of adr</t>
-        <t hangText="Reference:"><xref target="RFC6350" section="6.3.1" sectionFormat="of" format="default"/></t>
+        <t hangText="Reference:"><xref target="RFC8605" section="3.1" sectionFormat="of" format="default"/></t>
         <t hangText="Path:">$..vcardArray[1][?(@[0]=='adr')][1].cc</t>
         <t hangText="JSContact property:">Address.countryCode</t>
-        <t hangText="Reference:"><xref target="RFC9553" section="2.5.1" sectionFormat="of" format="default"/></t>
+        <t hangText="Reference:"><xref target="I-D.ietf-calext-jscontact3" section="2.5.1.1" sectionFormat="of" format="default"/></t>
         <t hangText="Path:">$..jscontact_card.addresses.addr.countryCode</t>
         <t hangText="Path:">$..jscontact_card.localizations.*.addresses.addr\<vspace blankLines="0"/>
           .countryCode</t>
@@ -1342,7 +1336,7 @@
           <t hangText="Reference:"><xref target="RFC6350" section="6.3.1" sectionFormat="of" format="default"/></t>
           <t hangText="Path:">$..vcardArray[1][?(@[0]=='adr')]</t>
           <t hangText="JSContact property:">Address</t>
-          <t hangText="Reference:"><xref target="RFC9553" section="2.5.1" sectionFormat="of" format="default"/></t>
+          <t hangText="Reference:"><xref target="I-D.ietf-calext-jscontact3" section="2.5.1" sectionFormat="of" format="default"/></t>
           <t hangText="Path:">$..jscontact_card.addresses.addr</t>
           <t hangText="Path:">$..jscontact_card.localizations.*.addresses.addr</t>
         </list>
@@ -1353,7 +1347,7 @@
           <t hangText="Reference:"><xref target="RFC8605" section="2.1" sectionFormat="of" format="default"/></t>
           <t hangText="Path:">$..vcardArray[1][?(@[0]=='contact-uri')][3]</t>
           <t hangText="JSContact property:">Link.uri</t>
-          <t hangText="Reference:"><xref target="RFC9553" section="2.6.3" sectionFormat="of" format="default"/></t>
+          <t hangText="Reference:"><xref target="I-D.ietf-calext-jscontact3" section="2.6.3" sectionFormat="of" format="default"/></t>
           <t hangText="Path:">$..jscontact_card.links['contact-uri'].uri</t>
         </list>
       </t>
@@ -1363,7 +1357,7 @@
           <t hangText="Reference:"><xref target="RFC6350" section="6.7.8" sectionFormat="of" format="default"/></t>
           <t hangText="Path:">$..vcardArray[1][?(@[0]=='url')][3]</t>
           <t hangText="JSContact property:">Link.uri</t>
-          <t hangText="Reference:"><xref target="RFC9553" section="2.6.3" sectionFormat="of" format="default"/></t>
+          <t hangText="Reference:"><xref target="I-D.ietf-calext-jscontact3" section="2.6.3" sectionFormat="of" format="default"/></t>
           <t hangText="Path:">$..jscontact_card.links.url.uri</t>
         </list>
       </t>
@@ -1430,7 +1424,7 @@
       </section>
       <section title="Change from 02 to 03">
         <t><list style="numbers">
-          <t>Replaced references to obsolete RFC7482 and RFC7483 with RFC9082 and RFC9083.</t>
+          <t>Replaced references to obsolete RFC 7482 and RFC 7483 with RFC 9082 and RFC 9083.</t>
           <t>Updated <xref target="using-jscontact"/> and <xref target="jscard-example"/>.</t>
         </list></t>
       </section>
@@ -1533,7 +1527,7 @@
           <t>Updated Gavin Brown's contact info.</t>
           <t>Removed from the notices field the optional link documenting the transition procedure.</t>
           <t>Added text to <xref target="JSContact"/>.</t>
-          <t>Added a reference to RFC9553 section defining the Id type.</t>
+          <t>Added a reference to RFC 9553 section defining the Id type.</t>
           <t>Tagged all BCP14 keywords.</t>
           <t>Changed the example in Figure 2.</t>
           <t>Added <xref target="jscontact-name"/>.</t>
@@ -1615,7 +1609,7 @@
       </section>
       <section title="Change from 25 to 26">
         <t><list style="numbers">
-          <t>Updated the JSContact 2.0 reference from [I-D.ietf-calext-jscontact-uid] to [RFC9982].</t>
+          <t>Updated the JSContact 2.0 reference from draft-ietf-calext-jscontact-uid to RFC 9982.</t>
           <t>Moved [I-D.ietf-opsawg-rfc5706bis] from the Normative References to the Informative References.</t>
           <t>Revised Section 3.1.1 to prohibit the simultaneous use of "jscontact_card" and "vcardArray" and to require a consistent contact representation within an RDAP response.</t>
           <t>Revised Section 3.1.2 to define Point Versioning for the extension, including the "jscontact-0.4" Point Extension Version Identifier and its replacement with "jscontact-1.0" upon publication.</t>
@@ -1640,7 +1634,7 @@
       </section>
       <section title="Change from 26 to 27">
         <t><list style="numbers">
-          <t>Updated the reference to the JSContact profile specification from [I-D.ietf-calext-jscontact-profiles] to [RFC10050].</t>
+          <t>Updated the reference to the JSContact profile specification from draft-ietf-calext-jscontact-profiles to [RFC10050].</t>
           <t>Revised Section 3.1.4 to clarify that the restriction on the Card "kind" member applies when the member is present.</t>
           <t>Revised Section 3.1.6 to express the requirements in terms of the Name type.</t>
           <t>Revised Section 3.1.10 to clarify the structure and allowed keys of the Phone "features" member.</t>
@@ -1675,9 +1669,11 @@
           uses Point Versioning and the "noJcard" extension uses Opaque
           Versioning.  Updated the Point Extension Version Identifier
             to &quot;jscontact-0.6&quot;.</t>
-          <t>Updated the JSContact specification references to include RFC 9982 and
-            [I-D.loffredo-calext-jscontact-eai], and added
-            the latter as a normative reference.</t>
+          <t>Replaced RFC 9553 and RFC 9982 with
+            [I-D.ietf-calext-jscontact3] as the normative JSContact
+            specification, and replaced RFC 9555 with [I-D.ietf-calext-rfc9555bis]
+            for conversion from vCard to JSContact.
+          </t>
           <t>Changed the required Card "version" value to "3.0" and updated
             Figures 1 and 2 and the corresponding IANA registration.</t>
           <t>Expanded Section 3.2.9 to permit internationalized email
@@ -1715,16 +1711,16 @@
           reduces, but does not eliminate, the need for direct coordination
           between servers and clients.</t>
           <t>Updated the Privacy Considerations to state that the "uid"
-            property remains optional in JSContact version 3.0.</t>
-          <t>Updated the Security Considerations to include RFC 9982 and
-            [I-D.loffredo-calext-jscontact-eai], and clarified that
+            property is optional in JSContact version 3.0.</t>
+          <t>Updated the Security Considerations to include
+            [I-D.ietf-calext-jscontact3], and clarified that
             resource limits mitigate resource-exhaustion attacks.</t>
           <t>Corrected the reference and JSONPath expression for the jCard
           "contact-uri" property in Appendix A.</t>
           <t>Clarified the conditional requirement for Link "kind" and
             the meaning of "jscontact" signaling in help responses.
             Updated Appendix A to distinguish string and array values
-            of the jCard "org" property and to reference the EAI
+            of the jCard "org" property and to reference the JSContact 3.0
             specification for EmailAddress.address.</t>
           <t>Updated all affected cross-references throughout the document,
           updated the Acknowledgements section, and made minor editorial
